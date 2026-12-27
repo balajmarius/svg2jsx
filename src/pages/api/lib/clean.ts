@@ -38,11 +38,30 @@ const defaultSvgoConfig: Array<PluginConfig> = [
   "removeDesc",
 ];
 
-export const clean = (svg: string, cleanupIds: boolean) => {
+const replaceStroke: PluginConfig = {
+  name: "replaceStroke",
+  fn: () => ({
+    element: {
+      enter({ attributes }) {
+        if (/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(attributes.stroke)) {
+          attributes.stroke = "currentColor";
+        }
+      },
+    },
+  }),
+};
+
+export const clean = (svg: string, cleanupIds: boolean, currentColor = false) => {
+  const plugins = [...defaultSvgoConfig];
+  if (currentColor) {
+    plugins.splice(plugins.indexOf("convertColors"), 0, replaceStroke);
+  }
+  if (cleanupIds) {
+    plugins.push({ name: "cleanupIds", params: { minify: cleanupIds } });
+  }
+
   const { data } = optimize(svg, {
-    plugins: cleanupIds
-      ? defaultSvgoConfig.concat({ name: "cleanupIds", params: { minify: cleanupIds } })
-      : defaultSvgoConfig,
+    plugins,
   });
 
   return data;

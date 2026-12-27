@@ -3,6 +3,22 @@ import { describe, expect, test } from "@jest/globals";
 import { svg2jsx } from "../../src/pages/api";
 
 describe("svg2jsx tests", () => {
+  test("optionally replaces only hex strokes with currentColor", () => {
+    const svg = [
+      '<svg fill="#123456">',
+      '<path stroke="#ABC" d="M0 0h5"/>',
+      '<path stroke="#123456" stroke-width="2" d="M0 1h5"/>',
+      '<path stroke="red" d="M0 2h5"/>',
+      '</svg>',
+    ].join("");
+
+    expect(svg2jsx(svg, {})).toContain('stroke="#ABC"');
+    const jsx = svg2jsx(svg, { currentColor: true });
+    expect(jsx.match(/stroke="currentColor"/g)).toHaveLength(2);
+    expect(jsx).toContain('stroke="red"');
+    expect(jsx).toContain('fill="#123456"');
+  });
+
   test("clean attributes", () => {
     const jsx = svg2jsx('<svg id=" test " strok="blue" fill="   red" />', {});
 
