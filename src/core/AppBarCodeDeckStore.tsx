@@ -15,6 +15,7 @@ export interface AppBarCodeDeckStoreContextType {
   typescript?: boolean;
   jsxSingleQuote?: boolean;
   cleanupIds?: boolean;
+  currentColor?: boolean;
   isSuccess?: boolean;
   isError?: boolean;
   isPending?: boolean;
@@ -24,6 +25,7 @@ export interface AppBarCodeDeckStoreContextType {
   setTypeScript: () => void;
   setJsxSingleQuote: () => void;
   setCleanupIds: () => void;
+  setCurrentColor: () => void;
   handleCopy: () => void;
   handleDrop: (files: ReadonlyArray<File>) => Promise<void>;
 }
@@ -39,6 +41,7 @@ export const AppBarCodeDeckStoreContext = createContext<AppBarCodeDeckStoreConte
   typescript: undefined,
   jsxSingleQuote: undefined,
   cleanupIds: undefined,
+  currentColor: undefined,
   isSuccess: undefined,
   isError: undefined,
   isPending: undefined,
@@ -48,6 +51,7 @@ export const AppBarCodeDeckStoreContext = createContext<AppBarCodeDeckStoreConte
   setTypeScript: () => {},
   setJsxSingleQuote: () => {},
   setCleanupIds: () => {},
+  setCurrentColor: () => {},
   handleDrop: async () => {},
   handleCopy: () => {},
 });
@@ -60,6 +64,7 @@ export const AppBarCodeDeckStore: React.FC<AppBarCodeDeckStoreProps> = ({ childr
   const [typescript, setTypeScript] = useLocalStorageToggle("typescript");
   const [jsxSingleQuote, setJsxSingleQuote] = useLocalStorageToggle("jsxSingleQuote");
   const [cleanupIds, setCleanupIds] = useLocalStorageToggle("cleanupIds");
+  const [currentColor, setCurrentColor] = useLocalStorageToggle("currentColor");
 
   const { jsx, isSuccess, isError, isPending, mutate, reset } = useApi();
 
@@ -92,13 +97,13 @@ export const AppBarCodeDeckStore: React.FC<AppBarCodeDeckStoreProps> = ({ childr
   useDebouncedEffect(
     () => {
       if (svg) {
-        mutate({ input: { svg, options: { memo, typescript, jsxSingleQuote, cleanupIds } } });
+        mutate({ input: { svg, options: { memo, typescript, jsxSingleQuote, cleanupIds, currentColor } } });
       } else {
         clear();
       }
     },
     EDITOR_DEBOUNCE_TIME,
-    [svg, memo, typescript, jsxSingleQuote, cleanupIds, mutate, clear],
+    [svg, memo, typescript, jsxSingleQuote, cleanupIds, currentColor, mutate, clear],
   );
 
   return (
@@ -110,6 +115,7 @@ export const AppBarCodeDeckStore: React.FC<AppBarCodeDeckStoreProps> = ({ childr
         typescript,
         jsxSingleQuote,
         cleanupIds,
+        currentColor,
         isSuccess,
         isError,
         isPending,
@@ -119,6 +125,7 @@ export const AppBarCodeDeckStore: React.FC<AppBarCodeDeckStoreProps> = ({ childr
         setTypeScript,
         setJsxSingleQuote,
         setCleanupIds,
+        setCurrentColor,
         handleDrop,
         handleCopy,
       }}

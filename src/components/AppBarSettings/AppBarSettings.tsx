@@ -18,8 +18,18 @@ interface SettingsControlsProps {
 }
 
 const SettingsControls: React.FC<SettingsControlsProps> = ({ placement, cx }) => {
-  const { memo, typescript, jsxSingleQuote, cleanupIds, setMemo, setTypeScript, setJsxSingleQuote, setCleanupIds } =
-    useCodeDeck();
+  const {
+    memo,
+    typescript,
+    jsxSingleQuote,
+    cleanupIds,
+    currentColor,
+    setCurrentColor,
+    setMemo,
+    setTypeScript,
+    setJsxSingleQuote,
+    setCleanupIds,
+  } = useCodeDeck();
   const isClient = useIsClient();
 
   return (
@@ -29,6 +39,11 @@ const SettingsControls: React.FC<SettingsControlsProps> = ({ placement, cx }) =>
           <Checkbox name={`cleanupIds-${placement}`} checked={cleanupIds} onChange={setCleanupIds}>
             <Text variant="overline">
               <FormattedMessage id="APPBAR_SETTINGS_IDS" />
+            </Text>
+          </Checkbox>
+          <Checkbox name={`currentColor-${placement}`} checked={currentColor} onChange={setCurrentColor}>
+            <Text variant="overline">
+              <FormattedMessage id="APPBAR_SETTINGS_STROKE" />
             </Text>
           </Checkbox>
           <Checkbox name={`jsxSingleQuote-${placement}`} checked={jsxSingleQuote} onChange={setJsxSingleQuote}>
@@ -100,7 +115,7 @@ export const AppBarSettings: React.FC<AppBarSettingsProps> = ({ className, ...pr
       )}
       {...props}
     >
-      <div className="col-span-12 flex justify-end md:hidden">
+      <div className="col-span-12 flex justify-end lg:hidden">
         <Drawer.Root handleOnly>
           <Drawer.Trigger asChild>
             <button type="button" className="text-white flex items-center gap-2 transition-transform active:scale-95">
@@ -131,10 +146,10 @@ export const AppBarSettings: React.FC<AppBarSettingsProps> = ({ className, ...pr
 
       <SettingsControls
         placement="desktop"
-        cx="hidden text-gray-50 md:col-span-4 md:flex md:items-center md:justify-start md:gap-4"
+        cx="hidden text-gray-50 lg:col-span-4 lg:flex lg:items-center lg:justify-start lg:gap-2 xl:gap-4"
       />
 
-      <ConversionStatus cx="hidden md:col-span-4 md:flex-center md:gap-3" />
+      <ConversionStatus cx="hidden lg:col-span-4 lg:flex-center lg:gap-3" />
     </div>
   );
 };
