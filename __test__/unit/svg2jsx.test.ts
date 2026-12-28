@@ -29,6 +29,16 @@ describe("svg2jsx tests", () => {
     expect(jsx).toMatchSnapshot();
   });
 
+  test("keep aria attributes hyphenated", () => {
+    const jsx = svg2jsx('<svg aria-label="Logo" aria-hidden="true" fill-rule="evenodd"/>', {});
+
+    expect(jsx).toEqual(expect.stringMatching(/aria-label="Logo"/));
+    expect(jsx).toEqual(expect.stringMatching(/aria-hidden="true"/));
+    expect(jsx).toEqual(expect.not.stringMatching(/ariaLabel=/));
+    expect(jsx).toEqual(expect.not.stringMatching(/ariaHidden=/));
+    expect(jsx).toEqual(expect.stringMatching(/fillRule=/));
+  });
+
   test("convert inline styles to style objects", () => {
     const jsx = svg2jsx('<svg style="margin-left:20px;padding-top:20px;" />', {});
 

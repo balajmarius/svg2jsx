@@ -21,7 +21,7 @@ export const transform = (node: Node | string): Node | string => {
     }
 
     const isStyleAttribute = propertyName === "style";
-    const isDataAttribute = propertyName.startsWith("data-");
+    const isDataAttribute = propertyName.startsWith("data-") || propertyName.startsWith("aria-");
 
     if (isDataAttribute) {
       return {
